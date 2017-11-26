@@ -1,1 +1,1 @@
-Foscam HD Controller
+Autolog Foscam HD Controller
