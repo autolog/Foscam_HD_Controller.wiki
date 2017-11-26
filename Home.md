@@ -212,7 +212,7 @@ The plugin provides the following states:
 
 ### Scripting
 
-The LIFX plugin's ID is 'com.autologplugin.indigoplugin.foscamhdcontroller'.
+The Foscam HD Controller plugin's ID is 'com.autologplugin.indigoplugin.foscamhdcontroller'.
 
 *Scripting example to follow*
 
