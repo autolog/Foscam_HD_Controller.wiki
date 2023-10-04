@@ -1,12 +1,15 @@
 ## Introduction
-The Foscam HD Controller is a plugin for the Indigo (version 7+) home automation system (http://indigodomo.com) that facilitates the downloading of snapped images as a result of motion being detected by a Foscam HD camera.
+The Foscam HD Controller is a plugin for version 2022.1+ of the [Indigo Home Automation System][1] that facilitates the downloading of snapped images as a result of motion being detected by a Foscam HD camera.
 
 It works in conjunction with the Dynamic View Controller to allow the downloaded images to be displayed in a Control Page.
 
 It is **strongly recommended** to read this documentation to familiarise yourself with the way of working.
 
 ## Installation
+
 ### Prerequisites
+Requires Indigo 2022.1+.
+
 The essential installation pre-requisite is that you have some Foscam HD cameras for the plugin to control.
 
 ### Installation
@@ -18,33 +21,25 @@ When the plugin starts for the first time, the Configuration dialogue will be di
 
 ![Configure Plugin](wiki_images/configure_plugin.png "Configure Plugin")
 
-The plugin configuration dialogue has a number of options:
-
-* **Update Check**
-    Use Update Check to check for a new release of the Foscam HD Controller plugin on Github. Use plugin menu (see later) to update plugin.
-    Check tick box to enable checks for updates and select frequency (daily or weekly).
-
-* **Monitoring / debugging**
-    These options are to support monitoring and debugging. All logging is now done to Indigo 7 standards and to a separate file that can be accessed by clicking on the Show Events Logs Folder button in the Indigo Event Log window. The log file is *plugin.log* in the *com.autologplugin.indigoplugin.foscamhdcontroller* folder. This folder also contains date stamped logs from the previous five days.
-    Logging is not normally required but can be useful for fault finding and debugging.
+* The plugin configuration dialogue has the following options:
+  
+    * Plugin / Indigo Event Log Logging
+      ![logging_level_options](./wiki_images/logging_level_options.png)
+    
+      Specify the required logging level for logging plugin output to the Indigo Event Log and the plugin's Plugin Event Log file (which  can be accessed by clicking on the *Show Events Logs* Folder button in the Indigo Event Log window. The log file is *plugin.log* in the *com.autologplugin.indigoplugin.foscamhdcontroller* folder. This folder also contains date stamped logs from the previous five days.
+      Debug logging is not normally required but can be useful for fault finding.
 
 ### Plugin Menu
 
 ![Plugin Menu](wiki_images/plugin_menu.png "Plugin Menu")
 
-The plugin menu, in addition to the standard items, has additional items for update checking:
+* The plugin menu, in addition to the standard items, has an additional item for displaying plugin information in the Indigo Event Log.:
 
-* **Check for Plugin Update**
-
-    Select this item to perform an immediate check for a plugin update
-
-* **Update Plugin**
-
-    Select this item to perform a plugin update. The update will only proceed if there is a newer version available.
-
-* **Force Plugin**
-
-    Select this item to force a plugin update. The update will effectively refresh the current version if there isn't a newer one available or update to a newer one if there is.
+    * **Display Plugin Information**
+    
+      For example, the following output will be shown:
+    
+      ![display_plugin_information](../../../Zigbee2mqtt/Wiki/images/display_plugin_information.png)
 
 ### Device Configuration
 
@@ -65,31 +60,40 @@ The configuration options are:
 * **Username**
 
     Username used to access camera
+    
 * **Password**
 
     Password used to access the camera. **Note the password is stored in the clear in Indigo DB.**
     Click Show to view password
 
-* **Enable FTP**
+* **FTP Processing**
 
-    If you want to download the images from camera enable this
+    Select one of the following options:
 
-* **Camera FTP Port**
+    - **No FTP**
+      No images will be downloaded from the camera
+    - **FTP Client Mode**
+      The plugin will logon to the FTP Server runnning on the Camera and retrieve images when motion is detected.
+      Complete the following fields:
+      - **Camera FTP Port** - default **50021**
+      - **FTP Folder name** - This is for information only. The FTP folder name is filled in after the first FTP retrieval. If the *Camera Folder for FTP file save* (see below) is left empty, then this *FTP folder name* will be used.
+      - **Root Folder for FTP file save** - Location where you want the camera images stored on your Mac.
+        Note : No trailing slash '/'
+      - **Camera Folder for FTP file save** - Creates a folder within the *Root Folder for FTP file save* to save retrieved images
+    - **FTP Server Mode**
+      Select this mode to enable processing of snap images FTP'd by the camera to your Apple Mac's FTP Server e.g. Filezilla. The plugin will monitor motion detection and broadcast that motion has beeen detected if a Dynamic View has been specified below. The camera should be set to store snap images to FTP and the FTP credentials for the Apple Mac's FTP server should be setup on the camera.
 
-    Typically 50021
+* **Enable Auto Time Sync**
 
-* **Root Folder for FTP file save**
-
-    Location where you want the camera images stored on your Mac.
-    Note : No trailing slash '/'
+    This sets the camera's time to the system time of the Apple Mac running Indigo. 
 
 * **Camera platform**
 
     Select the camera software platform. Newer cameras are likely to be using the *Amba* platform.
+    
+* **Dynamic View**
 
-* **Dynamic Views**
-
-    Select a Dynamic View from the pulldown list. This will be empty if you haven't yet setup a dynamic view, you will have to come back and update this once you have setup a dynamic view.
+    Select a Dynamic View to be broadcast to if you want to be able to dynamically view the captured images from the camera. Select *None* if you don't want to use a Dynamic View. This field will be set to *None* if you haven't yet setup a Dynamic View, you will have to come back and update this field once you have setup a Dynamic View in the Dynamic View Controller plugin. The plugin will keep the Dynamic View up-to-date.
 
 * **Status Polling**
 
@@ -215,4 +219,11 @@ The plugin provides the following states:
 The Foscam HD Controller plugin's ID is 'com.autologplugin.indigoplugin.foscamhdcontroller'.
 
 *Scripting example to follow*
+
+
+
+[1]: https://www.indigodomo.com
+[2]: http://forums.indigodomo.com/viewforum.php?f=205
+
+[3]: https://github.com/autolog/Foscam_HD_Controller/wiki
 
